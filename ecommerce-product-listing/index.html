@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RoyalMart - Home</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">👑 RoyalMart</h1>
+    <input type="text" id="searchInput" placeholder="Search products..." />
+  </header>
+
+  <main>
+    <!-- Categories Section -->
+    <section class="category-container">
+      <h2>Explore Categories</h2>
+      <div class="categories" id="categoryList">
+        <!-- Categories will be populated via JS -->
+      </div>
+    </section>
+
+    <!-- All Products Section -->
+    <section class="product-container">
+      <h2>All Products</h2>
+      <div class="products" id="productList">
+        <!-- Products will be populated via JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    const categoryList = document.getElementById('categoryList');
+    const productList = document.getElementById('productList');
+    const searchInput = document.getElementById('searchInput');
+
+
+    // Render Categories
+    const uniqueCategories = [...new Set(products.map(p => p.category))];
+
+    uniqueCategories.forEach(category => {
+      const div = document.createElement('div');
+      div.className = 'category';
+      div.innerText = category.toUpperCase();
+      div.onclick = () => window.location.href = `products.html?category=${category}`;
+      categoryList.appendChild(div);
+    });
+
+    // Render All Products
+    products.forEach(product => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <p>₹${product.price}</p>
+        <button onclick="window.location.href='product.html?id=${product.id}'">View</button>
+      `;
+
+      productList.appendChild(card);
+    });
+
+    // Search functionality
+    searchInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && searchInput.value.trim().length > 0) {
+        window.location.href = `products.html?search=${searchInput.value.trim()}`;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | RoyalMart</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1 class="logo">📦 Product Details</h1>
+  </header>
+
+  <main class="product-detail" id="productDetail">
+    <!-- Product content will be injected here -->
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get('id'));
+    const productDetail = document.getElementById('productDetail');
+    const product = products.find(p => p.id === productId);
+
+    if (product) {
+      productDetail.innerHTML = `
+        <div class="detail-card">
+          <img src="${product.image}" alt="${product.name}" />
+          <div class="detail-info">
+            <h2>${product.name}</h2>
+            <p><strong>Category:</strong> ${product.category}</p>
+            <p><strong>Price:</strong> $${product.price}</p>
+            <p><strong>Description:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean eget eros nec purus feugiat.</p>
+            <button onclick="history.back()">⬅ Back</button>
+          </div>
+        </div>
+      `;
+    } else {
+      productDetail.innerHTML = '<p>Product not found.</p>';
+    }
+  </script>
+</body>
+</html>

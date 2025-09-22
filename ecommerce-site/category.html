@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Listing</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <h1 id="category-title"></h1>
+  <div class="filter-section">
+    <label for="price-filter">Filter by Price:</label>
+    <select id="price-filter">
+      <option value="all">All</option>
+      <option value="0-200">Under ₹200</option>
+      <option value="200-500">₹200 - ₹500</option>
+      <option value="500-1000">₹500 - ₹1000</option>
+    </select>
+  </div>
+  <div id="product-grid" class="product-grid"></div>
+  <script src="js/data.js"></script>
+  <script src="js/category.js"></script>
+</body>
+</html>
